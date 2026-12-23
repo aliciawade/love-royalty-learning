@@ -32,6 +32,12 @@
         link.setAttribute("href", brand.coursesUrl);
       }
     });
+    document.querySelectorAll("[data-brand-starter]").forEach(function (link) {
+      var brand = brandRecord(link.getAttribute("data-brand-starter"));
+      if (brand && brand.starterUrl) {
+        link.setAttribute("href", brand.starterUrl);
+      }
+    });
     document.querySelectorAll("[data-brand-site-slot]").forEach(function (slot) {
       var brand = brandRecord(slot.getAttribute("data-brand-site-slot"));
       if (!brand) {

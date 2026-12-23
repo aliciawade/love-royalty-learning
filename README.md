@@ -62,9 +62,10 @@ Brand websites currently listed:
 - Couples Guide 2 Life: `https://www.thecouplesguide2life.com/`
 - The Fifth Vibration: `https://www.the-fifth-vibration.com/`
 - Talking Controversial: `https://www.talkingcontroversial.com/`
-- Witch-Ology & Alchemy Institute: placeholder `[WITCH-OLOGY BRAND SITE URL]` until the live URL is added to `brands.witch-ology.url`
+- Witch-Ology & Alchemy Institute: `https://www.witch-ology.com/`
+- Witch-Ology free starter: `https://www.witch-ology.com/join-witch-ology-101`
 
-To publish the Witch-Ology site link, set `brands["witch-ology"].url` in `js/store-config.js` to the real URL. Leave it `null` to keep the placeholder.
+Change a brand URL only in `js/store-config.js`.
 
 ## Email signup slot
 

@@ -60,9 +60,10 @@ window.LOVE_ROYALTY_STORE = {
     },
     "witch-ology": {
       name: "Witch-Ology & Alchemy Institute",
-      url: null,
+      url: "https://www.witch-ology.com/",
       coursesUrl: null,
-      placeholder: "[WITCH-OLOGY BRAND SITE URL]"
+      starterUrl: "https://www.witch-ology.com/join-witch-ology-101",
+      placeholder: null
     }
   }
 };

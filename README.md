@@ -8,6 +8,10 @@ Expected GitHub Pages URL after Pages is enabled and `main` is published:
 
 **https://aliciawade.github.io/love-royalty-learning/**
 
+Chosen custom domain (subdomain only; the apex `witch-ology.com` stays on the existing Webador site and is not changed here):
+
+**https://learn.witch-ology.com/**
+
 ## Legal templates — not legal advice
 
 The Privacy Policy, Terms of Use, Disclaimer, and Cookies pages are **templates to review with an attorney**. They are not legal advice. Each legal page also carries this notice as an HTML comment at the top of the source.
@@ -103,47 +107,32 @@ Fallback if you prefer branch publishing instead of Actions: **Settings → Page
 
 `.nojekyll` is included so GitHub does not run Jekyll on the files.
 
-## Custom domain later
+## Custom domain
 
-Loyal will point her own `.com` at this site later. Add the custom domain in **Settings → Pages → Custom domain** first, then set DNS. DNS changes can take up to 24 hours.
+The chosen custom domain is the subdomain **`learn.witch-ology.com`**. Do not change DNS for the apex `witch-ology.com`; that site stays on Webador.
+
+Add the custom domain in **Settings → Pages → Custom domain** first, then set DNS. DNS changes can take up to 24 hours.
 
 ### Where the CNAME file goes
 
-- If Pages publishes **from a branch**, GitHub adds a `CNAME` file at the **root of the publishing source**. For this repository that is the repository root: `/CNAME`. The file contains only the custom domain, for example `www.example.com` or `example.com`, with no `https://` and no path.
-- If Pages publishes **with the GitHub Actions workflow**, GitHub’s current documentation says a `CNAME` file is ignored and is not required. Still set the custom domain in **Settings → Pages**. If you also keep a `CNAME` file for a later switch back to branch publishing, put it at the repository root: `/CNAME`.
+The file is at the repository root: `/CNAME`. It contains only:
 
-Do not add a `CNAME` file until the real domain is chosen.
+```
+learn.witch-ology.com
+```
 
-### DNS records
+- If Pages publishes **from a branch**, GitHub expects that `CNAME` file at the root of the publishing source, which for this repository is `/CNAME`.
+- If Pages publishes **with the GitHub Actions workflow**, GitHub’s current documentation says a `CNAME` file is ignored and is not required. The workflow still copies `/CNAME` into the published site. The custom domain must also be set in **Settings → Pages**.
 
-Use the GitHub Pages default host **`aliciawade.github.io`**. Do **not** include the repository name in the DNS target.
+### DNS record Loyal must add
 
-**Apex domain** (for example `example.com`):
+Use the GitHub Pages default host **`aliciawade.github.io`**. Do **not** include the repository name in the DNS target. Do **not** add A records for the apex.
 
-| Type | Name | Value |
+| Type | Host | Value |
 | --- | --- | --- |
-| `A` | `@` | `185.199.108.153` |
-| `A` | `@` | `185.199.109.153` |
-| `A` | `@` | `185.199.110.153` |
-| `A` | `@` | `185.199.111.153` |
-| `AAAA` | `@` | `2606:50c0:8000::153` |
-| `AAAA` | `@` | `2606:50c0:8001::153` |
-| `AAAA` | `@` | `2606:50c0:8002::153` |
-| `AAAA` | `@` | `2606:50c0:8003::153` |
+| `CNAME` | `learn` | `aliciawade.github.io` |
 
-If the DNS provider supports `ALIAS` or `ANAME` at the apex, that record can point `@` to `aliciawade.github.io` instead of the A/AAAA records.
-
-Also create a `www` subdomain and point it at the same site:
-
-| Type | Name | Value |
-| --- | --- | --- |
-| `CNAME` | `www` | `aliciawade.github.io` |
-
-**Subdomain only** (for example `www.example.com` or `learn.example.com`):
-
-| Type | Name | Value |
-| --- | --- | --- |
-| `CNAME` | `www` or `learn` | `aliciawade.github.io` |
+That creates `learn.witch-ology.com` → `aliciawade.github.io`.
 
 After DNS resolves, turn on **Enforce HTTPS** in Settings → Pages.
 
